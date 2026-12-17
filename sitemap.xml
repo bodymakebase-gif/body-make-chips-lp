@@ -3,18 +3,18 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://body-make-chips.jp/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image>
-      <image:loc>https://body-make-chips.jp/assets/hero-package-clean-20261017.webp</image:loc>
+      <image:loc>https://body-make-chips.jp/assets/hero-kikuimo-20261217.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://body-make-chips.jp/assets/taste-real-surface-20261015.webp</image:loc>
+      <image:loc>https://body-make-chips.jp/assets/taste-kikuimo-20261217.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://body-make-chips.jp/assets/story-real-surface-20261015.webp</image:loc>
+      <image:loc>https://body-make-chips.jp/assets/story-kikuimo-20261217.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://body-make-chips.jp/assets/final-real-surface-20261015.webp</image:loc>
+      <image:loc>https://body-make-chips.jp/assets/final-kikuimo-20261217.webp</image:loc>
     </image:image>
   </url>
 </urlset>
