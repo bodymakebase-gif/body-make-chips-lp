@@ -103,17 +103,6 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       show: () => target.classList.remove('motion-pending')
     });
   });
-  document.querySelectorAll('.fiber-chart').forEach(chart => {
-    const addition = chart.querySelector('.bar-fill--addition');
-    if (!addition) return;
-    chart.classList.add('motion-ready');
-    // Observe the fixed track, not the bar whose transform changes its bounds.
-    pending.set(addition.parentElement, {
-      target: chart,
-      animate: () => chart.classList.add('is-animated'),
-      show: () => chart.classList.remove('motion-ready')
-    });
-  });
   function finish(anchor, animate) {
     const action = pending.get(anchor);
     if (!action) return;
@@ -174,6 +163,83 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     document.querySelectorAll('.is-animated').forEach(target => target.classList.remove('is-animated'));
   });
 }
+
+// On scroll, build up the stacks once. The pouch stays at its actual display size.
+function setupNutritionMotion() {
+  const features = document.querySelector('#features');
+  const fiber = document.querySelector('#fiber');
+  const lineup = features?.querySelector('.nutrition-lineup');
+  const plot = fiber?.querySelector('.plot');
+  if (!lineup || !plot || !Element.prototype.animate) return;
+
+  function play(node, frames, delay, duration, easing = 'cubic-bezier(.17,.79,.3,1)') {
+    node.animate(frames, { delay, duration, easing, fill: 'backwards' });
+  }
+
+  function dropFood() {
+    lineup.querySelectorAll('.actor:not(.packet)').forEach(item => {
+      const style = getComputedStyle(item);
+      const delay = parseFloat(style.getPropertyValue('--d'));
+      const tilt = parseFloat(style.getPropertyValue('--a')) || 0;
+      const spear = item.classList.contains('stalk');
+      const distance = item.offsetTop + item.offsetHeight * .75;
+      const start = spear ? 0 : tilt + (item.classList.contains('middle') ? 10 : -9);
+      const rest = 'translateY(0) rotate(' + tilt + 'deg)';
+      play(item, [
+        { transform: 'translateY(-' + distance + 'px) rotate(' + start + 'deg)', opacity: 0, easing: 'cubic-bezier(.42,0,.82,.58)', offset: 0 },
+        { opacity: 1, offset: .27 },
+        { transform: rest, opacity: 1, easing: 'ease-out', offset: .69 },
+        { transform: 'translateY(-' + (spear ? 3 : 7) + 'px) rotate(' + tilt + 'deg)', easing: 'ease-in', offset: .84 },
+        { transform: rest, opacity: 1, offset: 1 }
+      ], delay, spear ? 426 : 545, 'linear');
+    });
+  }
+
+  function revealComparison() {
+    const reveal = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }];
+    plot.querySelectorAll('.base').forEach((bar, i) => play(bar, reveal, 70 + i * 190, 740));
+    play(plot.querySelector('.boost'), reveal, 945, 850, 'cubic-bezier(.32,.04,.15,1)');
+    plot.querySelectorAll('.total').forEach((label, i) => {
+      play(label, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], i ? 1530 : 655, 365);
+    });
+  }
+
+  const sections = new Map([[lineup, dropFood], [plot, revealComparison]]);
+  function stop(target) {
+    target.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+  }
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (!isIntersecting || intersectionRatio < .28) continue;
+      observer.unobserve(target);
+      target.removeAttribute('data-wait-for-scroll');
+      if (!reducedMotion.matches) sections.get(target)();
+    }
+  }, { threshold: .28, rootMargin: '0px 0px -5% 0px' }) : null;
+  for (const [target, animate] of sections) {
+    const replay = target.closest('section').querySelector('.replay');
+    const syncMotion = () => {
+      replay.hidden = reducedMotion.matches;
+      if (reducedMotion.matches) {
+        target.removeAttribute('data-wait-for-scroll');
+        stop(target);
+      }
+    };
+    replay.addEventListener('click', () => {
+      observer?.unobserve(target);
+      target.removeAttribute('data-wait-for-scroll');
+      stop(target);
+      if (!reducedMotion.matches) animate();
+    });
+    syncMotion();
+    reducedMotion.addEventListener('change', syncMotion);
+    if (observer && !reducedMotion.matches) {
+      target.setAttribute('data-wait-for-scroll', '');
+      observer.observe(target);
+    }
+  }
+}
+setupNutritionMotion();
 
 const lineupSlider = document.querySelector('#lineup-slider');
 const lineupControls = document.querySelector('.lineup-controls');
@@ -268,7 +334,7 @@ if (window.location.hash) {
 
 const stickyCta = document.querySelector('.sticky-cta');
 const hero = document.querySelector('.hero-v2');
-const stickyExclusions = [...document.querySelectorAll('#lineup, #ingredients, .comparison-notes, .image-note, #details, #faq, #final-cta, .site-footer')];
+const stickyExclusions = [...document.querySelectorAll('#lineup, #ingredients, #nutrition-comparison-details, #fiber, .image-note, #details, #faq, #final-cta, .site-footer')];
 let stickyFrame = 0;
 function syncStickyCta() {
   stickyFrame = 0;

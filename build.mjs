@@ -13,7 +13,10 @@ for (const set of config.sets) {
   if (!Number.isInteger(set.quantity) || set.quantity < 1 || !Number.isInteger(set.price) || set.price < 1) throw new Error('Invalid set pricing');
 }
 const trial = config.sets.find(set => set.id === 'trial');
+// Share the same analysis values in both nutrition disclosures.
+const nutritionTables = (await readFile(new URL('_includes/nutrition-tables.html', root), 'utf8')).trimEnd();
 const tokens = {
+  nutritionTables: nutritionTables.replace(/\r?\n/g, '\n            '),
   saleLabel: escape(live ? 'ご注文受付中' : config.saleLabel),
   notice: escape(config.notice),
   priceLabel: escape(live ? '販売価格' : config.priceLabel),

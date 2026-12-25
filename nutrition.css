@@ -1,0 +1,238 @@
+/* Nutrition illustrations. Keep all styles local to the two sections. */
+:is(#features, #fiber) { --ink: #11170f; --lime: #bdea48; --ivory: #f6f3e9; --paper: #f2f0e6; --stage: clamp(310px,28vw,390px); }
+
+:is(#features, #fiber) { font-family: "Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif; font-weight: 500; line-height: 1.65; font-kerning: normal; }
+#features h2, #fiber h2, :is(#features, #fiber) h3, :is(#features, #fiber) h4, :is(#features, #fiber) p, :is(#features, #fiber) figure { margin: 0; }
+:is(#features, #fiber) strong, :is(#features, #fiber) b { font-weight: 800; }
+:is(#features, #fiber) em, :is(#features, #fiber) i { font-style: normal; }
+:is(#features, #fiber) button, :is(#features, #fiber) select { font: inherit; cursor: pointer; color: inherit; }
+:is(#features, #fiber) [hidden] { display: none!important; }
+:is(#features, #fiber) button:focus-visible, :is(#features, #fiber) summary:focus-visible, :is(#features, #fiber) select:focus-visible, :is(#features, #fiber) a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:is(#features, #fiber) a { color: inherit; text-underline-offset: .19em; }
+:is(#features, #fiber) .wrap { width: min(1120px,87.5%); margin: 0 auto; position: relative; }
+#features { position: relative; color: var(--ivory); background: #11190f; padding: clamp(46px,4.7vw,76px) 0 clamp(30px,3.25vw,54px); --rule: #46503e; --light: #bbc4b5; --accent: var(--lime); }
+:is(#features, #fiber) .eyeline { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 21px; position: relative; }
+:is(#features, #fiber) .eyebrow { display: flex; align-items: center; gap: 13px; font: 700 clamp(11px,1vw,13px)/1.1 Consolas,"Courier New",monospace; letter-spacing: .155em; color: var(--accent); white-space: nowrap; }
+:is(#features, #fiber) .eyebrow:before { content: ""; width: 34px; height: 2px; display: block; background: currentColor; }
+:is(#features, #fiber) .replay { background: none; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin: -12px 0; padding-inline: 0; min-height: 44px; min-width: 44px; color: var(--light); font-size: 12px; font-weight: 650; transition: color .2s; }
+:is(#features, #fiber) .replay svg { transition: transform .46s; }
+:is(#features, #fiber) .replay:hover { color: var(--accent); }
+:is(#features, #fiber) .replay:hover svg { transform: rotate(-50deg); }
+#features h2, #fiber h2 { font-weight: 900; font-feature-settings: "palt"; letter-spacing: .005em; line-height: 1.22; }
+#features h2>span, #fiber h2>span { display: inline-block; white-space: nowrap; }
+#features h2 { font-size: clamp(34px,4.45vw,64px); margin-top: 18px; }
+#features h2 em { color: var(--lime); display: inline-block; position: relative; }
+:is(#features, #fiber) .nutrition-lineup { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: clamp(26px,2.8vw,45px) 0 clamp(25px,2.7vw,42px); text-align: center; isolation: isolate; clip-path: inset(-15px -4px -2px); }
+:is(#features, #fiber) .item { position: relative; }
+:is(#features, #fiber) .item+.item:before { content: ""; position: absolute; left: 0; top: 5%; bottom: 2%; width: 1px; background: linear-gradient(0deg,transparent,#73826952 12%,#73826946 85%,transparent); }
+:is(#features, #fiber) .art { position: relative; height: var(--stage); border-bottom: 1px solid #8b9f77; margin: 0 5% 16px; }
+:is(#features, #fiber) .actor { position: absolute; --a: 0deg; --d: 0ms; transform: rotate(var(--a)); transform-origin: 50% 97%; }
+:is(#features, #fiber) .asset { height: 100%; width: 100%; background: 50% 100%/contain no-repeat; }
+:is(#features, #fiber) .packet { height: 24%; width: 78%; bottom: 2.3%; left: 11%; --d: 0ms; }
+:is(#features, #fiber) .leaf { height: 30%; width: 96%; left: 2%; }
+:is(#features, #fiber) .leaf.bottom { bottom: 2%; --d: 205ms; --a: -4deg; }
+:is(#features, #fiber) .leaf.middle { bottom: 29%; --d: 515ms; --a: 4deg; }
+:is(#features, #fiber) .leaf.middle .asset { transform: scaleX(-1); }
+:is(#features, #fiber) .leaf.top { bottom: 56%; --d: 825ms; --a: -1.5deg; }
+:is(#features, #fiber) .stalk { height: 17.7%; width: calc(var(--stage) * .050); bottom: calc(2% + 19.75% * var(--row)); left: calc(50% - var(--stage) * .025 + var(--col) * var(--stage) * .071); }
+:is(#features, #fiber) .stalk .asset { background-size: 100% 100%; }
+:is(#features, #fiber) .whole { left: 3%; bottom: 2.4%; width: 94%; height: 19%; --d: 845ms; }
+:is(#features, #fiber) .slice { left: 26%; width: 48%; bottom: 20%; height: 13%; --d: 1220ms; }
+:is(#features, #fiber) .food { font-weight: 750; letter-spacing: .025em; font-size: clamp(16px,1.5vw,21px); line-height: 1.4; white-space: nowrap; }
+:is(#features, #fiber) .brand { font-family: Arial,sans-serif; letter-spacing: -.015em; font-size: .83em; font-weight: 750; }
+:is(#features, #fiber) .short { display: none; }
+:is(#features, #fiber) .equiv { color: var(--lime); font-size: clamp(17px,1.9vw,27px); font-weight: 750; line-height: 1.15; white-space: nowrap; margin-top: 6px; display: flex; align-items: baseline; justify-content: center; gap: .15em; }
+:is(#features, #fiber) .equiv span { font-size: .72em; }
+:is(#features, #fiber) .equiv b { font: 700 clamp(57px,5.5vw,78px)/1.06 Arial,sans-serif; letter-spacing: -.055em; margin-right: .04em; font-variant-numeric: tabular-nums; }
+:is(#features, #fiber) .product .equiv { color: var(--ivory); }
+:is(#features, #fiber) .amount { margin-top: clamp(10px,1.15vw,15px); display: flex; align-items: baseline; justify-content: center; gap: .55em; color: #d1dacb; font-size: clamp(14px,1.32vw,18px); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+:is(#features, #fiber) .amount i { font-size: .77em; margin-right: .18em; }
+:is(#features, #fiber) .amount strong { color: var(--ivory); font-family: Arial,sans-serif; font-weight: 750; font-size: 1.39em; letter-spacing: -.035em; line-height: 1.12; }
+:is(#features, #fiber) .amount small { font-size: .7em; margin-left: .08em; letter-spacing: 0; }
+:is(#features, #fiber) .product .amount>span { font-size: .92em; }
+:is(#features, #fiber) .product .amount>span strong { font-size: 1.1em; font-weight: 600; letter-spacing: 0; color: inherit; }
+:is(#features, #fiber) .product .amount>span small { font-size: .9em; }
+:is(#features, #fiber) .product .amount>span:after { content: "/"; margin-left: .45em; color: #85907f; }
+:is(#features, #fiber) .under { display: flex; align-items: center; justify-content: space-between; gap: 6px 24px; position: relative; border-top: 1px solid var(--rule); padding-top: 17px; }
+:is(#features, #fiber) .explain { font-size: clamp(12px,1.035vw,14px); color: var(--light); line-height: 1.85; }
+:is(#features, #fiber) .more { flex: none; }
+:is(#features, #fiber) .more[open] { width: 100%; }
+:is(#features, #fiber) .under:has(.more[open]) { flex-wrap: wrap; }
+:is(#features, #fiber) .under:has(.more[open]) .explain { position: relative; max-width: calc(100% - 240px); }
+:is(#features, #fiber) summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--accent); font-size: 14px; font-weight: 750; white-space: nowrap; list-style: none; cursor: pointer; min-height: 46px; width: max-content; margin-left: auto; }
+:is(#features, #fiber) summary::-webkit-details-marker { display: none; }
+:is(#features, #fiber) summary:hover { text-decoration: underline; text-underline-offset: 5px; }
+:is(#features, #fiber) .cross { height: 18px; width: 18px; position: relative; display: inline-block; }
+:is(#features, #fiber) .cross:before, :is(#features, #fiber) .cross:after { content: ""; position: absolute; top: calc(50% - 1px); left: 0; width: 100%; height: 2px; background: currentColor; }
+:is(#features, #fiber) .cross:after { transform: rotate(90deg); transition: transform .25s; }
+:is(#features, #fiber) .more[open] .cross:after { transform: none; }
+:is(#features, #fiber) .more[open]>summary { position: absolute; right: 0; top: 12px; }
+:is(#features, #fiber) .inside { border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin-top: 16px; padding-top: 30px; padding-bottom: 18px; font-size: 14px; line-height: 1.85; color: var(--light); }
+:is(#features, #fiber) .inside h3, :is(#features, #fiber) caption { color: var(--accent); font-weight: 750; text-align: left; font-size: 18px; line-height: 1.45; margin-bottom: 12px; }
+:is(#features, #fiber) .inside h4 { font-size: 15px; font-weight: 700; margin-top: 23px; color: var(--ivory); }
+:is(#features, #fiber) .inside p+p, :is(#features, #fiber) .inside h4+p { margin-top: 8px; }
+:is(#features, #fiber) .inside a:hover { color: var(--accent); }
+:is(#features, #fiber) table { width: 100%; border-collapse: collapse; }
+:is(#features, #fiber) table+table { margin-top: 24px; }
+:is(#features, #fiber) caption span { font-size: .8em; color: var(--light); padding-left: 1em; display: inline-block; }
+:is(#features, #fiber) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:is(#features, #fiber) th, :is(#features, #fiber) td { font-weight: 500; border-bottom: 1px solid var(--rule); text-align: left; padding: 4px 0; }
+:is(#features, #fiber) td { text-align: right; color: var(--ivory); }
+:is(#features, #fiber) .sub th { padding-left: 1em; }
+:is(#features, #fiber) .small-note { font-size: 12px; margin-top: 16px; }
+:is(#features, #fiber) .mobile { display: none; }
+
+@media(max-width:1050px) {
+  :is(#features, #fiber) .wrap { width: 91%; }
+  :is(#features, #fiber) .amount { font-size: 13px; }
+  :is(#features, #fiber) .explain { font-size: 12px; }
+  :is(#features, #fiber) .food { font-size: 1.8vw; }
+}
+
+@media(max-width:800px) {
+  :is(#features, #fiber) { --stage: clamp(190px,54vw,305px); }
+  :is(#features, #fiber) .wrap { width: min(92%,660px); }
+  #features { padding: 40px 0 24px; }
+  :is(#features, #fiber) .eyebrow { font-size: 11px; gap: 10px; }
+  :is(#features, #fiber) .eyebrow:before { width: 26px; }
+  :is(#features, #fiber) .nutrition-lineup { margin: 32px 0 23px; }
+  :is(#features, #fiber) .food { font-size: clamp(13px,2.35vw,18px); }
+  :is(#features, #fiber) .short { display: inline; }
+  :is(#features, #fiber) .brand { display: none; }
+  :is(#features, #fiber) .equiv { font-size: clamp(14px,2.54vw,18px); gap: .08em; }
+  :is(#features, #fiber) .equiv b { font-size: clamp(42px,8.5vw,56px); }
+  :is(#features, #fiber) .amount { display: flex; flex-direction: column; align-items: center; gap: .4em; font-size: clamp(13px,2.24vw,16px); margin-top: 11px; }
+  :is(#features, #fiber) .amount strong { font-size: 1.4em; }
+  :is(#features, #fiber) .product .amount>span { font-size: 1em; }
+  :is(#features, #fiber) .product .amount>span:after { content: none; }
+  :is(#features, #fiber) .product .amount>span strong { font-size: 1em; }
+  :is(#features, #fiber) .art { margin-bottom: 13px; }
+  :is(#features, #fiber) .under { display: block; padding-top: 14px; }
+  :is(#features, #fiber) .under:has(.more[open]) .explain { max-width: none; }
+  :is(#features, #fiber) summary, :is(#features, #fiber) .more[open]>summary { width: 100%; min-height: 52px; font-size: 14px; position: static; margin: 4px 0 0; }
+  :is(#features, #fiber) .inside { display: block; margin-top: 0; padding: 22px 0; font-size: 13px; }
+  :is(#features, #fiber) .inside>div+div { margin-top: 30px; }
+  :is(#features, #fiber) .inside h4 { font-size: 14px; }
+}
+
+@media(max-width:590px) {
+  :is(#features, #fiber) .wrap { width: 89.75%; }
+  #features { padding: 30px 0 16px; }
+  :is(#features, #fiber) .eyebrow { font-size: clamp(9px,2.47vw,12px); letter-spacing: .11em; gap: 8px; }
+  :is(#features, #fiber) .eyebrow:before { width: 21px; }
+  :is(#features, #fiber) .replay { font-size: 11px; gap: 4px; color: var(--light); }
+  :is(#features, #fiber) .replay svg { width: 15px; }
+  #features h2 { font-size: clamp(31px,9.2vw,50px); line-height: 1.28; margin-top: 13px; }
+  #features h2>span { display: block; }
+  :is(#features, #fiber) .nutrition-lineup { margin: clamp(22px,6vw,38px) -2.9vw 21px; grid-template-columns: 23fr 24fr 26fr 27fr; }
+  :is(#features, #fiber) .item+.item:before { top: 2%; bottom: 38%; }
+  :is(#features, #fiber) .packet { height: 25%; }
+  :is(#features, #fiber) .art { margin: 0 5% 12px; }
+  :is(#features, #fiber) .food { font-size: clamp(11px,3.12vw,16px); letter-spacing: -.025em; }
+  :is(#features, #fiber) .equiv { font-size: clamp(11px,3.15vw,16px); gap: .055em; margin-top: 6px; line-height: 1; }
+  :is(#features, #fiber) .equiv span { font-size: .8em; }
+  :is(#features, #fiber) .equiv b { font-size: 9vw; letter-spacing: -.065em; margin-right: .06em; }
+  :is(#features, #fiber) .amount { font-size: clamp(11px,3.14vw,15px); gap: .29em; margin-top: 9px; letter-spacing: -.01em; }
+  :is(#features, #fiber) .amount i { font-size: .88em; margin-right: .05em; }
+  :is(#features, #fiber) .amount strong { font-size: 1.46em; }
+  :is(#features, #fiber) .product .amount>span { font-size: .95em; line-height: 1.47; }
+  :is(#features, #fiber) .product .amount>span strong { font-size: 1.02em; }
+  :is(#features, #fiber) .explain { font-size: clamp(11px,2.9vw,13px); line-height: 1.8; }
+  :is(#features, #fiber) .mobile { display: block; }
+  :is(#features, #fiber) .cross { width: 16px; height: 16px; }
+  :is(#features, #fiber) .eyeline { min-height: 18px; }
+  :is(#features, #fiber) summary, :is(#features, #fiber) .more[open]>summary { margin-top: 6px; font-size: 13.5px; min-height: 44px; }
+}
+
+@media(max-width:355px) {
+  :is(#features, #fiber) .nutrition-lineup { margin-inline: -3.5vw; }
+  :is(#features, #fiber) .food { font-size: 11px; }
+  :is(#features, #fiber) .equiv { font-size: 11px; }
+  :is(#features, #fiber) .amount { font-size: 10.8px; }
+  :is(#features, #fiber) .replay { font-size: 10px; }
+  :is(#features, #fiber) .explain { font-size: 11px; letter-spacing: -.03em; }
+  :is(#features, #fiber) .inside h4 { font-size: 13px; }
+}
+#features .small-note { color: var(--light); }
+#features .pack { background-image: url("./assets/nutrition-pack-20261225.webp"); }
+#features .lettuce { background-image: url("./assets/nutrition-lettuce-20261225.webp"); }
+#features .spear { background-image: url("./assets/nutrition-spear-20261225.webp"); }
+#features .banana { background-image: url("./assets/nutrition-banana-20261225.webp"); }
+#features .portion { background-image: url("./assets/nutrition-portion-20261225.webp"); }
+
+/* Both bars share a 120% track. The guide is at 100%, the fills at 74% and 38%. */
+#fiber { color: var(--ink); background: var(--paper); --accent: #4b651a; --light: #565e50; --forest: #263e2d; padding: clamp(46px,5vw,76px) 0 clamp(52px,5.7vw,84px); }
+#fiber .compare { display: grid; grid-template-columns: 44% 53%; gap: 3%; align-items: center; margin-top: clamp(20px,2vw,35px); }
+#fiber h2 { font-size: clamp(29px,3.5vw,50px); line-height: 1.36; letter-spacing: -.02em; }
+#fiber h2>span { display: block; }
+#fiber h2 em { position: relative; display: inline; z-index: 1; }
+#fiber h2 em:after { content: ""; position: absolute; background: var(--lime); height: .38em; left: -.03em; right: .35em; bottom: .07em; z-index: -1; clip-path: polygon(0 15%,22% 13%,98% 0%,97% 21%,100% 32%,98% 95%,45% 88%,1% 100%,2% 72%); }
+#fiber b, #fiber .guide span, #fiber .base, #fiber .boost, #fiber .total { font-family: Arial,sans-serif; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+#fiber h2 b { font-size: 1.06em; }
+#fiber .plot { --outside: 20%; position: relative; padding-top: 28px; }
+#fiber .guide { position: absolute; left: calc((100% - var(--outside))*5/6); top: 28px; bottom: -8px; border-left: 1.5px dashed #536844b8; z-index: 2; pointer-events: none; }
+#fiber .guide>span { position: absolute; top: -6px; left: 0; transform: translate(-50%,-100%); font-size: clamp(14px,1.4vw,18px); line-height: 1.2; color: #46553f; white-space: nowrap; }
+#fiber .guide small { font-size: .78em; }
+#fiber .difference { position: absolute; right: 0; top: 0; font-size: clamp(12px,1.08vw,14px); font-weight: 600; line-height: 1.7; color: #505e4c; }
+#fiber .row { display: grid; grid-template-columns: calc(100% - var(--outside)) var(--outside); align-items: center; }
+#fiber .caption { grid-column: 1/-1; font-size: clamp(14px,1.25vw,17px); font-weight: 750; letter-spacing: .01em; margin-bottom: 9px; white-space: nowrap; }
+#fiber .caption small { font-size: .8em; font-weight: 500; }
+#fiber .row+.row { margin-top: 25px; }
+#fiber .track { width: 100%; display: flex; background: #dedfd3; height: clamp(40px,3.8vw,54px); }
+#fiber .track>div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: clamp(22px,2.1vw,30px); line-height: 1; white-space: nowrap; letter-spacing: -.03em; }
+#fiber .track small, #fiber .total small { font-size: .69em; margin-left: .07em; letter-spacing: 0; }
+#fiber .base { width: 61.66666667%; background: var(--forest); }
+#fiber .base small { margin-top: .23em; }
+#fiber .track .boost { background: var(--lime); width: 31.666666667%; color: var(--ink); padding-right: 9.85%; position: relative; font-size: clamp(19px,1.8vw,26px); }
+#fiber .total { text-align: right; font-size: clamp(24px,2.5vw,36px); letter-spacing: -.045em; line-height: 1; color: #c43d34; }
+#fiber .plus .total { color: #3f6319; }
+#fiber figcaption { margin-top: 24px; display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+#fiber .legend { display: block; color: #46503f; font-size: 13px; }
+#fiber .legend i { width: 11px; height: 11px; background: var(--forest); display: inline-block; margin-right: 6px; vertical-align: -.02em; }
+#fiber .legend+.legend i { background: var(--lime); box-shadow: inset 0 0 0 1px #80a5214d; }
+
+@media(max-width:800px) {
+  #fiber .compare { display: block; margin-top: 17px; }
+  #fiber { padding: 40px 0 44px; }
+  #fiber h2 { font-size: clamp(28px,6.6vw,41px); line-height: 1.3; }
+  #fiber .chart { margin-top: 35px; }
+  #fiber .track { height: 48px; }
+  #fiber .track>div { font-size: 26px; }
+  #fiber .track .boost { font-size: 23px; }
+  #fiber .total { font-size: 29px; }
+  #fiber .row+.row { margin-top: 20px; }
+  #fiber .caption { font-size: 16px; }
+  #fiber .difference { font-size: 14px; }
+  #fiber .guide>span { font-size: 17px; }
+}
+
+@media(max-width:590px) {
+  #fiber { padding: 32px 0 36px; }
+  #fiber h2 { font-size: 8.5vw; line-height: 1.32; letter-spacing: -.035em; }
+  #fiber .compare { margin-top: 14px; }
+  #fiber .chart { margin-top: 26px; }
+  #fiber .plot { --outside: 20%; padding-top: 23px; }
+  #fiber .guide { top: 23px; }
+  #fiber .guide>span { font-size: clamp(13px,3.55vw,16px); top: -6px; }
+  #fiber .difference { font-size: clamp(10px,2.95vw,14px); line-height: 1.5; }
+  #fiber .track { height: clamp(35px,10.75vw,52px); }
+  #fiber .track>div { font-size: clamp(18px,5.6vw,25px); }
+  #fiber .track .boost { font-size: clamp(15px,4.75vw,23px); letter-spacing: -.045em; }
+  #fiber .caption { font-size: clamp(13px,3.55vw,17px); margin-bottom: 7px; }
+  #fiber .total { font-size: clamp(20px,6.1vw,29px); }
+  #fiber .row+.row { margin-top: 19px; }
+  #fiber figcaption { gap: 16px; margin-top: 19px; }
+  #fiber .legend { font-size: clamp(11px,3.05vw,14px); }
+  #fiber .legend i { width: 10px; height: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#features, #fiber) .replay { display: none; }
+}
+
+/* Do not flash the completed stacks or bars before the entrance animation. */
+@media (prefers-reduced-motion: no-preference) {
+  #features [data-wait-for-scroll] .actor:not(.packet),
+  #fiber [data-wait-for-scroll] .track > div,
+  #fiber [data-wait-for-scroll] .total { opacity: 0; }
+}
