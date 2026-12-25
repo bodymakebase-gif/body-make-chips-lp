@@ -170,7 +170,11 @@
 #fiber b, #fiber .guide span, #fiber .base, #fiber .boost, #fiber .total { font-family: Arial,sans-serif; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
 #fiber h2 b { font-size: 1.06em; }
 #fiber .plot { --outside: 20%; position: relative; padding-top: 28px; }
-#fiber .guide { position: absolute; left: calc((100% - var(--outside))*5/6); top: 28px; bottom: -8px; border-left: 1.5px dashed #536844b8; z-index: 2; pointer-events: none; }
+#fiber .guide { position: absolute; left: calc((100% - var(--outside))*5/6); top: 28px; bottom: -8px; z-index: 2; pointer-events: none; }
+#fiber .guide::before { content: ""; position: absolute; inset: 0 auto 0 -1.5px; width: 3px; background: radial-gradient(circle, #334b32 1.25px, transparent 1.5px) center top / 3px 7px no-repeat space; }
+@media (forced-colors: active) {
+  #fiber .guide::before { border-left: 3px dotted CanvasText; }
+}
 #fiber .guide>span { position: absolute; top: -6px; left: 0; transform: translate(-50%,-100%); font-size: clamp(14px,1.4vw,18px); line-height: 1.2; color: #46553f; white-space: nowrap; }
 #fiber .guide small { font-size: .78em; }
 #fiber .difference { position: absolute; right: 0; top: 0; font-size: clamp(12px,1.08vw,14px); font-weight: 600; line-height: 1.7; color: #505e4c; }
@@ -186,7 +190,8 @@
 #fiber .track .boost { background: var(--lime); width: 31.666666667%; color: var(--ink); padding-right: 9.85%; position: relative; font-size: clamp(19px,1.8vw,26px); }
 #fiber .total { text-align: right; font-size: clamp(24px,2.5vw,36px); letter-spacing: -.045em; line-height: 1; color: #c43d34; }
 #fiber .plus .total { color: #3f6319; }
-#fiber figcaption { margin-top: 24px; display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+#fiber figcaption { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; white-space: nowrap; }
+#fiber .fiber-note { flex-basis: 100%; font-size: clamp(11px, 3vw, 13px); line-height: 1.7; color: var(--light); white-space: normal; text-wrap: balance; }
 #fiber .legend { display: block; color: #46503f; font-size: 13px; }
 #fiber .legend i { width: 11px; height: 11px; background: var(--forest); display: inline-block; margin-right: 6px; vertical-align: -.02em; }
 #fiber .legend+.legend i { background: var(--lime); box-shadow: inset 0 0 0 1px #80a5214d; }
@@ -221,7 +226,7 @@
   #fiber .caption { font-size: clamp(13px,3.55vw,17px); margin-bottom: 7px; }
   #fiber .total { font-size: clamp(20px,6.1vw,29px); }
   #fiber .row+.row { margin-top: 19px; }
-  #fiber figcaption { gap: 16px; margin-top: 19px; }
+  #fiber figcaption { gap: 10px 16px; margin-top: 19px; }
   #fiber .legend { font-size: clamp(11px,3.05vw,14px); }
   #fiber .legend i { width: 10px; height: 10px; }
 }
